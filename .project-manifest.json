@@ -1,0 +1,298 @@
+{
+  "name": "solo-0082-night-exposure",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "capture",
+      "name": "曝光序列",
+      "entry": "bench/app.js",
+      "steps": [
+        "曝光序列",
+        "整理同画幅曝光和固定帧顺序"
+      ],
+      "success": "整理同画幅曝光和固定帧顺序",
+      "failure": "重复帧名、透过像素与尺寸不符时拒绝",
+      "verification": "npm run demo -- capture",
+      "module_ids": [
+        "run",
+        "layout",
+        "frame",
+        "plane"
+      ]
+    },
+    {
+      "id": "darks",
+      "name": "暗场热像素",
+      "entry": "bench/app.js",
+      "steps": [
+        "暗场热像素",
+        "同位暗图中值建立热点掩膜"
+      ],
+      "success": "同位暗图中值建立热点掩膜",
+      "failure": "热点永久排除于轨迹竞争",
+      "verification": "npm run demo -- darks",
+      "module_ids": [
+        "run",
+        "dark",
+        "median",
+        "hot-mask"
+      ]
+    },
+    {
+      "id": "correction",
+      "name": "暗场扣除",
+      "entry": "bench/app.js",
+      "steps": [
+        "暗场扣除",
+        "曝光在线性域依据暗电流校正"
+      ],
+      "success": "曝光在线性域依据暗电流校正",
+      "failure": "扣除后地板值保持非负",
+      "verification": "npm run demo -- correction",
+      "module_ids": [
+        "correct",
+        "dark",
+        "run",
+        "plane"
+      ]
+    },
+    {
+      "id": "normalization",
+      "name": "归一曝光",
+      "entry": "bench/app.js",
+      "steps": [
+        "归一曝光",
+        "参考曝光增倍时，未截断线性值增倍"
+      ],
+      "success": "参考曝光增倍时，未截断线性值增倍",
+      "failure": "判读饱和依据原始帧而不是放大后的值",
+      "verification": "npm run demo -- normalization",
+      "module_ids": [
+        "correct",
+        "exposure",
+        "run",
+        "luminance"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "质量裁决",
+      "entry": "bench/app.js",
+      "steps": [
+        "质量裁决",
+        "自动剔除背景过亮样片"
+      ],
+      "success": "自动剔除背景过亮样片",
+      "failure": "大面积饱和独立于背景亮度判断",
+      "verification": "npm run demo -- quality",
+      "module_ids": [
+        "quality",
+        "sky",
+        "luminance",
+        "selection"
+      ]
+    },
+    {
+      "id": "override",
+      "name": "修改帧保留",
+      "entry": "bench/app.js",
+      "steps": [
+        "修改帧保留",
+        "强制保留可覆盖帧级告警"
+      ],
+      "success": "强制保留可覆盖帧级告警",
+      "failure": "保留帧里的饱和像素仍不能参选",
+      "verification": "npm run demo -- override",
+      "module_ids": [
+        "selection",
+        "quality",
+        "compose",
+        "choose"
+      ]
+    },
+    {
+      "id": "blend",
+      "name": "最亮轨迹",
+      "entry": "bench/app.js",
+      "steps": [
+        "最亮轨迹",
+        "逐像素保留最亮有效帧的完整颜色"
+      ],
+      "success": "逐像素保留最亮有效帧的完整颜色",
+      "failure": "同亮时使用序列较早帧",
+      "verification": "npm run demo -- blend",
+      "module_ids": [
+        "compose",
+        "choose",
+        "luminance",
+        "preview"
+      ]
+    },
+    {
+      "id": "provenance",
+      "name": "像素证据",
+      "entry": "bench/app.js",
+      "steps": [
+        "像素证据",
+        "来源色和点击证据可追到原帧"
+      ],
+      "success": "来源色和点击证据可追到原帧",
+      "failure": "热点或全截断无获选来源",
+      "verification": "npm run demo -- provenance",
+      "module_ids": [
+        "inspect",
+        "compose",
+        "choose",
+        "provenance"
+      ]
+    },
+    {
+      "id": "empty",
+      "name": "空合成",
+      "entry": "bench/app.js",
+      "steps": [
+        "空合成",
+        "全部排除时报告空合成"
+      ],
+      "success": "全部排除时报告空合成",
+      "failure": "空合成禁用图像下载",
+      "verification": "npm run demo -- empty",
+      "module_ids": [
+        "selection",
+        "compose",
+        "report",
+        "quality"
+      ]
+    },
+    {
+      "id": "summary",
+      "name": "合成统计",
+      "entry": "bench/app.js",
+      "steps": [
+        "合成统计",
+        "逐帧输出保留结果和贡献像素"
+      ],
+      "success": "逐帧输出保留结果和贡献像素",
+      "failure": "无来源、热点与有效像素分别计数",
+      "verification": "npm run demo -- summary",
+      "module_ids": [
+        "report",
+        "compose",
+        "inspect",
+        "selection"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "choose",
+      "path": "stack/choose.js"
+    },
+    {
+      "id": "clip",
+      "path": "stack/clip.js"
+    },
+    {
+      "id": "compose",
+      "path": "stack/compose.js"
+    },
+    {
+      "id": "correct",
+      "path": "stack/correct.js"
+    },
+    {
+      "id": "dark",
+      "path": "stack/dark.js"
+    },
+    {
+      "id": "demo-field",
+      "path": "stack/demo-field.js"
+    },
+    {
+      "id": "demo",
+      "path": "stack/demo.js"
+    },
+    {
+      "id": "exposure",
+      "path": "stack/exposure.js"
+    },
+    {
+      "id": "frame",
+      "path": "stack/frame.js"
+    },
+    {
+      "id": "hot-mask",
+      "path": "stack/hot-mask.js"
+    },
+    {
+      "id": "inspect",
+      "path": "stack/inspect.js"
+    },
+    {
+      "id": "layout",
+      "path": "stack/layout.js"
+    },
+    {
+      "id": "limits",
+      "path": "stack/limits.js"
+    },
+    {
+      "id": "luminance",
+      "path": "stack/luminance.js"
+    },
+    {
+      "id": "median",
+      "path": "stack/median.js"
+    },
+    {
+      "id": "plane",
+      "path": "stack/plane.js"
+    },
+    {
+      "id": "preview",
+      "path": "stack/preview.js"
+    },
+    {
+      "id": "provenance",
+      "path": "stack/provenance.js"
+    },
+    {
+      "id": "quality",
+      "path": "stack/quality.js"
+    },
+    {
+      "id": "report",
+      "path": "stack/report.js"
+    },
+    {
+      "id": "run",
+      "path": "stack/run.js"
+    },
+    {
+      "id": "selection",
+      "path": "stack/selection.js"
+    },
+    {
+      "id": "sky",
+      "path": "stack/sky.js"
+    },
+    {
+      "id": "srgb",
+      "path": "stack/srgb.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "capture",
+      "darks",
+      "correction",
+      "normalization",
+      "quality",
+      "override",
+      "blend",
+      "provenance",
+      "empty",
+      "summary"
+    ]
+  }
+}
