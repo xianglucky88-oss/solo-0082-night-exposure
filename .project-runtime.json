@@ -46,6 +46,18 @@
     {
       "workflow_id": "summary",
       "command": "npm run demo -- summary"
+    },
+    {
+      "workflow_id": "leveling",
+      "command": "npm run demo -- baseline"
+    },
+    {
+      "workflow_id": "gate",
+      "command": "npm run demo -- recheck"
+    },
+    {
+      "workflow_id": "competition",
+      "command": "npm run demo -- slopes"
     }
   ]
 }

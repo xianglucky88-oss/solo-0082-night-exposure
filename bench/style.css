@@ -5,9 +5,13 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 h1 { font-family: serif; font-size: 2.4rem; margin: .2em auto .3em 0; font-weight: 500; }
 .workspace { display: grid; grid-template-columns: 2fr minmax(250px, 1fr); gap: 16px; }
 figure { margin: 0; }
+.frame { position: relative; }
+#overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
 canvas { width: 100%; display: block; image-rendering: pixelated; background: #24232e; cursor: crosshair; }
 figcaption { padding: 10px 0; }
 aside { padding: 12px; background: #26252e; }
+aside label { display: block; margin-bottom: 8px; }
+#windows { display: block; width: 100%; min-height: 120px; font: 12px ui-monospace, monospace; margin-top: 4px; }
 #frames { margin: 8px 0 0; padding: 0; max-height: 420px; overflow: auto; list-style: none; }
 #frames li { display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; padding: 6px 0; align-items: center; border-bottom: 1px solid #44424d; }
 .source { width: 10px; height: 10px; }

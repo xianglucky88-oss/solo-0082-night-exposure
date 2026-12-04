@@ -181,6 +181,66 @@
         "inspect",
         "selection"
       ]
+    },
+    {
+      "id": "leveling",
+      "name": "背景校平",
+      "entry": "bench/app.js",
+      "steps": [
+        "背景校平",
+        "每帧三通道线性平面消除天空亮度斜坡"
+      ],
+      "success": "每帧三通道线性平面消除天空亮度斜坡",
+      "failure": "参考窗中心至少三个不共线，复测窗独立且不得参与选择",
+      "verification": "npm run demo -- baseline",
+      "module_ids": [
+        "leveling",
+        "windows",
+        "background",
+        "levels",
+        "plane",
+        "run",
+        "config",
+        "audit"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "校平闸门",
+      "entry": "bench/app.js",
+      "steps": [
+        "校平闸门",
+        "复测窗中心预测与实测中位之差在误差内"
+      ],
+      "success": "复测窗中心预测与实测中位之差在误差内",
+      "failure": "无合格平面、有效样本不足或复测超差则该帧硬性排除",
+      "verification": "npm run demo -- recheck",
+      "module_ids": [
+        "quality",
+        "selection",
+        "background",
+        "levels",
+        "report"
+      ]
+    },
+    {
+      "id": "competition",
+      "name": "校平竞争",
+      "entry": "bench/app.js",
+      "steps": [
+        "校平竞争",
+        "按高出当地背景的线性亮度逐像素竞争"
+      ],
+      "success": "按高出当地背景的线性亮度逐像素竞争",
+      "failure": "同分沿用导入次序，负值按差值比较，热点与原裁切仍无资格",
+      "verification": "npm run demo -- slopes",
+      "module_ids": [
+        "compose",
+        "choose",
+        "leveling",
+        "luminance",
+        "inspect"
+      ]
     }
   ],
   "modules": [
@@ -279,6 +339,30 @@
     {
       "id": "srgb",
       "path": "stack/srgb.js"
+    },
+    {
+      "id": "levels",
+      "path": "stack/levels.js"
+    },
+    {
+      "id": "windows",
+      "path": "stack/windows.js"
+    },
+    {
+      "id": "background",
+      "path": "stack/background.js"
+    },
+    {
+      "id": "leveling",
+      "path": "stack/leveling.js"
+    },
+    {
+      "id": "config",
+      "path": "stack/config.js"
+    },
+    {
+      "id": "audit",
+      "path": "stack/audit.js"
     }
   ],
   "complexity": {
@@ -292,7 +376,10 @@
       "blend",
       "provenance",
       "empty",
-      "summary"
+      "summary",
+      "leveling",
+      "gate",
+      "competition"
     ]
   }
 }
