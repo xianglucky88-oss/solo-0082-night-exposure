@@ -46,6 +46,26 @@
     {
       "workflow_id": "summary",
       "command": "npm run demo -- summary"
+    },
+    {
+      "workflow_id": "temp-calibration",
+      "command": "npm run demo -- temp-calibration"
+    },
+    {
+      "workflow_id": "temp-compose",
+      "command": "npm run demo -- temp-compose"
+    },
+    {
+      "workflow_id": "temp-gate",
+      "command": "npm run demo -- temp-gate"
+    },
+    {
+      "workflow_id": "temp-bounds",
+      "command": "npm run demo -- temp-bounds"
+    },
+    {
+      "workflow_id": "temp-legacy",
+      "command": "npm run demo -- temp-legacy"
     }
   ]
 }

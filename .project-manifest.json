@@ -181,6 +181,78 @@
         "inspect",
         "selection"
       ]
+    },
+    {
+      "id": "temp-calibration",
+      "name": "温度标定暗场",
+      "entry": "bench/app.js",
+      "steps": [
+        "温度标定暗场",
+        "按登记温度用未饱和暗场拟合非负读出值与每秒暗电流"
+      ],
+      "success": "同一组参数解释同温度全部有效暗场且证据覆盖两个曝光时长",
+      "failure": "组内无解或证据时长不齐则该组该颜色无资格",
+      "verification": "npm run demo -- temp-calibration",
+      "module_ids": [
+        "temperature",
+        "polygon",
+        "frame",
+        "correct"
+      ]
+    },
+    {
+      "id": "temp-compose",
+      "name": "温度插值扣暗",
+      "entry": "bench/app.js",
+      "steps": [
+        "温度插值扣暗",
+        "亮片恰在登记温度用该组，介于两组时按温度比例插值"
+      ],
+      "success": "先按实际曝光扣暗，再沿用曝光归一与最亮有效帧合成",
+      "failure": "越界或紧邻无效组时不外推、不借远处温度，像素留空",
+      "verification": "npm run demo -- temp-compose",
+      "module_ids": [
+        "correct",
+        "compose",
+        "choose",
+        "exposure"
+      ]
+    },
+    {
+      "id": "temp-gate",
+      "name": "暗电流保证门限",
+      "entry": "bench/app.js",
+      "steps": [
+        "暗电流保证门限",
+        "无法保证像素各颜色暗电流不超过每秒 0.009 时整像素排除"
+      ],
+      "success": "获胜像素可查到实际扣暗值与标定依据",
+      "failure": "手动纳入也不可贡献无保证像素，并能看懂无资格原因",
+      "verification": "npm run demo -- temp-gate",
+      "module_ids": [
+        "inspect",
+        "correct",
+        "compose",
+        "report"
+      ]
+    },
+    {
+      "id": "temp-bounds",
+      "name": "标定边界与留空",
+      "entry": "bench/app.js",
+      "steps": [
+        "标定边界与留空",
+        "无效组与越界温度均不产生扣暗值"
+      ],
+      "success": "没有合格曝光的像素留空，原片过曝仍按原读数判定",
+      "failure": "关闭温度模式时沿用原暗场中位数方式",
+      "verification": "npm run demo -- temp-bounds",
+      "module_ids": [
+        "temperature",
+        "correct",
+        "clip",
+        "run"
+      ]
     }
   ],
   "modules": [
@@ -249,6 +321,10 @@
       "path": "stack/plane.js"
     },
     {
+      "id": "polygon",
+      "path": "stack/polygon.js"
+    },
+    {
       "id": "preview",
       "path": "stack/preview.js"
     },
@@ -279,6 +355,14 @@
     {
       "id": "srgb",
       "path": "stack/srgb.js"
+    },
+    {
+      "id": "temperature",
+      "path": "stack/temperature.js"
+    },
+    {
+      "id": "demo-temperature",
+      "path": "stack/demo-temperature.js"
     }
   ],
   "complexity": {
@@ -292,7 +376,11 @@
       "blend",
       "provenance",
       "empty",
-      "summary"
+      "summary",
+      "temp-calibration",
+      "temp-compose",
+      "temp-gate",
+      "temp-bounds"
     ]
   }
 }

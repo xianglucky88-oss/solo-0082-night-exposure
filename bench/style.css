@@ -16,4 +16,10 @@ form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-to
 form h2 { flex-basis: 100%; margin-bottom: 0; }
 input[type=number] { width: 5em; }
 #error { color: #ffad99; }
+.switch { display: flex; align-items: center; gap: 6px; }
+.meta { flex-basis: 100%; max-height: 180px; overflow: auto; padding: 8px; background: #201f29; border: 1px solid #44424d; }
+.meta ul { margin: 0; padding: 0; list-style: none; }
+.meta li { display: grid; grid-template-columns: 1fr 6em 6em; gap: 6px; padding: 3px 0; align-items: center; font-size: .85rem; }
+.meta input { width: 100%; }
+.basis { margin: 0; padding: 10px; max-height: 260px; overflow: auto; background: #201f29; border: 1px solid #44424d; white-space: pre-wrap; font-size: .8rem; }
 @media(max-width: 750px) { .workspace { grid-template-columns: 1fr; } }
