@@ -181,6 +181,28 @@
         "inspect",
         "selection"
       ]
+    },
+    {
+      "id": "timed",
+      "name": "时标成片",
+      "entry": "bench/app.js",
+      "steps": [
+        "时标色带",
+        "按快门打开时刻把曝光分入 2–8 条首尾相接的色带并各自着色",
+        "色带取材",
+        "每像素先让有真实来源的色带尽量多，再让折算亮度总和最大"
+      ],
+      "success": "每像素先让有真实来源的色带尽量多，再让折算亮度总和最大",
+      "failure": "缺拍摄时刻的片不参与，曝光与色带均左闭右开",
+      "verification": "npm run demo -- timed",
+      "module_ids": [
+        "timed",
+        "bands",
+        "selection",
+        "luminance",
+        "inspect",
+        "report"
+      ]
     }
   ],
   "modules": [
@@ -279,6 +301,14 @@
     {
       "id": "srgb",
       "path": "stack/srgb.js"
+    },
+    {
+      "id": "bands",
+      "path": "stack/bands.js"
+    },
+    {
+      "id": "timed",
+      "path": "stack/timed.js"
     }
   ],
   "complexity": {
@@ -292,7 +322,8 @@
       "blend",
       "provenance",
       "empty",
-      "summary"
+      "summary",
+      "timed"
     ]
   }
 }

@@ -10,6 +10,13 @@ figcaption { padding: 10px 0; }
 aside { padding: 12px; background: #26252e; }
 #frames { margin: 8px 0 0; padding: 0; max-height: 420px; overflow: auto; list-style: none; }
 #frames li { display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; padding: 6px 0; align-items: center; border-bottom: 1px solid #44424d; }
+#frames li:has(input[type=number]) { grid-template-columns: 10px 1fr auto auto; }
+#timed-panel { border: 1px solid #756875; border-radius: 4px; margin: 10px 0; padding: 8px 10px; color: inherit; }
+#timed-panel legend { padding: 0 4px; }
+#band-rows { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+#band-rows li { display: flex; align-items: center; gap: 8px; }
+#band-rows input[type=color] { padding: 1px; width: 2.6em; height: 1.9em; }
+#band-error { color: #ffad99; margin: 6px 0 0; }
 .source { width: 10px; height: 10px; }
 button, input, select { color: inherit; background: #3b3544; border: 1px solid #756875; padding: 4px; border-radius: 4px; }
 form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid #756875; margin-top: 16px; }
