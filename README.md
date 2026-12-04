@@ -16,3 +16,13 @@ npm start
 导入同一机位、同一画幅、同一 LDR sRGB 输出的 PNG 或 JPEG。每边为 8–320 像素。最多导入 32 张曝光和 8 张暗场。曝光输入按文件列表顺序，UI 按组指定曝光时长。检查天空背景、饱和比与热点掩膜，可覆盖每帧的自动取舍。下载星轨或来源 PNG，亦可下载场次 JSON。
 
 `npm run demo` 输出所有内置场景走过生产模块的结果。自动化测试延后。
+
+## 双轨分层
+
+`stack/dual-track.js` 把长曝里交叠的两条星弧拆成可分别开关的两层，再线性加回复合回原暗场校正结果。
+规则与模块说明见 [`stack/DUAL_TRACK.md`](stack/DUAL_TRACK.md)，合成场验收：
+
+```sh
+npm run verify:dual
+npm run demo -- dualTrack
+```
