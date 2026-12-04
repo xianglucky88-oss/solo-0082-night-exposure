@@ -15,5 +15,5 @@ export function createRun(input) {
   const dark = darkRate(input.dark.map((p, i) => frame(p, dimensions.size, i)), dimensions.size * 3);
   const hot = hotMask(dark);
   const corrected = frames.map(p => correct(p, dark, reference));
-  return { ...dimensions, reference, darkCount: input.dark.length, hot, corrected, quality: corrected.map(p => measure(p, hot)) };
+  return { ...dimensions, reference, darkCount: input.dark.length, dark, hot, corrected, quality: corrected.map(p => measure(p, hot)) };
 }

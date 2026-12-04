@@ -26,7 +26,14 @@ canvas.onclick = event => {
   const [x, y] = coordinate(canvas, event);
   if (x < 0 || x >= run.width || y < 0 || y >= run.height) return;
   const point = inspect(run, result, x, y);
-  el('pixel').textContent = `(${x}, ${y}) ${point.hot ? '暗场热像素' : point.source ?? '没有有效曝光'} · 可用帧 ${point.contributors}${point.clipped.length ? ` · 饱和帧 ${point.clipped.join('、')}` : ''}`;
+  if (point.missing) {
+    el('pixel').textContent = `(${x}, ${y}) 缺测：没有可信来源 · 可用帧 ${point.contributors}`;
+    return;
+  }
+  const transmission = point.transmission
+    ? ` · 典型透过率 ${point.transmission.typical.toFixed(3)}、上界 ${point.transmission.upper.toFixed(3)}`
+    : '';
+  el('pixel').textContent = `(${x}, ${y}) ${point.hot ? '暗场热像素' : point.source ?? '没有有效曝光'} · 可用帧 ${point.contributors}${transmission}${point.clipped.length ? ` · 饱和帧 ${point.clipped.join('、')}` : ''}`;
 };
 for (const id of ['threshold', 'mode']) el(id).onchange = redraw;
 el('load').onsubmit = async event => {
