@@ -17,3 +17,71 @@ form h2 { flex-basis: 100%; margin-bottom: 0; }
 input[type=number] { width: 5em; }
 #error { color: #ffad99; }
 @media(max-width: 750px) { .workspace { grid-template-columns: 1fr; } }
+
+/* ===== 掩星计时档 ===== */
+[hidden] { display: none !important; }
+.tier-tabs { display: inline-flex; border: 1px solid #756875; border-radius: 6px; overflow: hidden; margin-right: 12px; }
+.tier-tab { border: none; border-radius: 0; background: #2b2733; padding: 6px 14px; cursor: pointer; }
+.tier-tab.active { background: #6b5b86; color: #fff; font-weight: 600; }
+body.tier-timing .stack-only { display: none; }
+.timing-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; background: #26252e; border: 1px solid #44424d; border-radius: 8px; margin-bottom: 14px; }
+.timing-toolbar .win-inputs { color: #cbc3d6; font-size: .92em; }
+.timing-toolbar input[type=number] { width: 6.5em; }
+button.primary { background: #5d4d7d; border-color: #9a86c4; font-weight: 600; }
+.timing-error { flex-basis: 100%; margin: 0; color: #ffad99; min-height: 1.2em; }
+.timing-layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
+.timing-sheets { background: #26252e; border: 1px solid #44424d; border-radius: 8px; padding: 12px; max-height: calc(100vh - 150px); overflow: auto; }
+.timing-sheets h2, .timing-result h2 { font-size: 1.05rem; margin: .2em 0 .6em; }
+.hint, .muted { color: #a79fb4; font-size: .85em; line-height: 1.5; }
+.sheet-card { border: 1px solid #4a4657; border-radius: 6px; padding: 10px; margin-bottom: 12px; background: #201f28; display: flex; flex-direction: column; gap: 8px; }
+.sheet-card header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sheet-card .draft-id { font-weight: 400; font-size: .85em; color: #cbc3d6; }
+.sheet-card label { display: flex; flex-direction: column; gap: 3px; font-size: .85em; color: #b9b1c6; }
+.sheet-card .field-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.sheet-card input, .sheet-card select, .sheet-card textarea { width: 100%; background: #17161e; color: inherit; border: 1px solid #55505f; border-radius: 4px; padding: 4px; font: inherit; }
+.sheet-card textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82em; resize: vertical; }
+.close-hint { margin: 0; font-size: .8em; color: #9fc7e8; }
+.sky-fields { border: 1px dashed #55505f; border-radius: 5px; padding: 6px 8px; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sky-fields legend { font-size: .78em; color: #b9b1c6; padding: 0 4px; }
+.sky-fields label { font-size: .78em; }
+.timing-result { min-width: 0; }
+.timing-summary { background: #26252e; border: 1px solid #44424d; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.status-banner { font-size: 1.05rem; font-weight: 600; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
+.status-banner.ok { background: #22382c; border: 1px solid #4d8a63; color: #b9f0c9; }
+.status-banner.missing { background: #33323d; border: 1px solid #6a6778; color: #d6d2e0; }
+.status-banner.conflict { background: #3d2230; border: 1px solid #a05a78; color: #ffc2d4; }
+.summary-table { width: 100%; border-collapse: collapse; font-size: .88em; }
+.summary-table th { text-align: left; color: #a79fb4; font-weight: 500; width: 130px; vertical-align: top; padding: 5px 8px 5px 0; }
+.summary-table td { padding: 5px 0; vertical-align: top; }
+.yes { color: #8fe0a6; } .no { color: #ff9d8a; }
+.cell-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .82em; color: #cbc3d6; margin: 4px 0 6px; }
+.cell-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cell { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,.18); }
+.cell-strip { display: flex; gap: 2px; margin-bottom: 14px; }
+.cell-strip .cell { flex: 1 1 0; width: auto; height: 30px; border-radius: 3px; padding: 0; font-size: .68em; color: rgba(0,0,0,.75); cursor: pointer; min-width: 0; }
+.cell-missing { background: repeating-linear-gradient(45deg, #4a4756, #4a4756 3px, #383642 3px, #383642 6px); }
+.cell-bright { background: #57a06f; }
+.cell-possible { background: #d8a93e; }
+.cell-extinct { background: #d05a4e; }
+.cell-conflict { background: #9a5cc4; }
+.timing-bottom { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.timing-candidates, .timing-audit { background: #26252e; border: 1px solid #44424d; border-radius: 8px; padding: 12px; min-width: 0; }
+.candidate-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; padding: 7px 8px; border-bottom: 1px solid #44424d; font-size: .88em; }
+.candidate-row.retained { background: rgba(126, 224, 150, .07); }
+.cand-name { font-weight: 600; }
+.cand-meta { grid-column: 1; color: #b9b1c6; font-size: .92em; }
+.candidate-row button { grid-row: 1 / span 2; grid-column: 2; }
+.audit-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; font-size: .88em; }
+.audit-custom input { width: 7em; }
+#timing-map { width: 100%; max-width: 520px; height: auto; background: #17161f; border: 1px solid #44424d; border-radius: 6px; image-rendering: pixelated; }
+.audit-table-wrap { max-height: 520px; overflow: auto; }
+.audit-verdict { font-size: .9em; margin-bottom: 8px; line-height: 1.6; }
+.verdict.ok { color: #8fe0a6; font-weight: 700; }
+.verdict.bad { color: #ff9d8a; font-weight: 700; }
+.audit-table { width: 100%; border-collapse: collapse; font-size: .8em; margin-bottom: 14px; }
+.audit-table th, .audit-table td { border-bottom: 1px solid #3d3a48; padding: 3px 6px; text-align: right; white-space: nowrap; }
+.audit-table th:first-child, .audit-table td:first-child, .audit-table th:nth-child(2), .audit-table td:nth-child(2) { text-align: center; }
+.audit-table thead th { position: sticky; top: 0; background: #2f2c3a; z-index: 1; }
+.audit-table tr.bad td { background: rgba(208, 90, 78, .16); color: #ffc9bf; }
+.bad-text { color: #ff9d8a; }
+@media(max-width: 980px) { .timing-layout { grid-template-columns: 1fr; } .timing-sheets { max-height: none; } .timing-bottom { grid-template-columns: 1fr; } }

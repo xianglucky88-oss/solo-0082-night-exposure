@@ -10,6 +10,8 @@ import { downloadCanvas, downloadReport } from './download.js';
 const el = id => document.getElementById(id);
 const canvas = el('preview'), overrides = new Map();
 let run = createRun(sample()), result;
+// 计时档通过同一模块实例读取星轨工作台当前场次（导入或样片）。
+export const getCurrentRun = () => run;
 function redraw() {
   result = compose(run, { threshold: Number(el('threshold').value), overrides });
   paint(canvas, run, result, el('mode').value);

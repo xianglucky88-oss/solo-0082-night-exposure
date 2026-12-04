@@ -1,4 +1,42 @@
-<!doctype html><html lang="zh-CN"><head><base href="/bench/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>夜弧叠片</title><link rel="stylesheet" href="style.css"></head><body><main>
-<header><h1>夜弧叠片</h1><label>查看 <select id="mode"><option value="trail">星轨</option><option value="origin">像素来源</option></select></label><button id="png">下载 PNG</button><button id="json">下载场次报告</button></header>
+<!doctype html><html lang="zh-CN"><head><base href="/bench/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>夜弧叠片 · 掩星计时</title><link rel="stylesheet" href="style.css"></head><body><main>
+<header><h1>夜弧叠片</h1><nav class="tier-tabs" aria-label="工作台档位"><button type="button" id="tier-stack" class="tier-tab active" aria-pressed="true">星轨成片</button><button type="button" id="tier-timing" class="tier-tab" aria-pressed="false">掩星计时</button></nav><label class="stack-only">查看 <select id="mode"><option value="trail">星轨</option><option value="origin">像素来源</option></select></label><button id="png" class="stack-only">下载 PNG</button><button id="json" class="stack-only">下载场次报告</button></header>
+<section id="stack-panel">
 <div class="workspace"><figure><canvas id="preview" aria-label="固定机位星轨合成预览"></canvas><figcaption id="pixel" role="status"></figcaption></figure><aside><label>天空亮度上限 <input id="threshold" type="range" min="0.005" max="0.35" value="0.09" step=".005"></label><ol id="frames"></ol></aside></div>
-<form id="load"><h2>替换曝光</h2><label>原始曝光 <input id="lights" type="file" accept="image/png,image/jpeg" multiple required></label><label>每张曝光秒数 <input id="light-time" type="number" min=".25" max="480" step=".25" value="6" required></label><label>暗场 <input id="darks" type="file" accept="image/png,image/jpeg" multiple></label><label>暗场曝光秒数 <input id="dark-time" type="number" min=".25" max="480" step=".25" value="6"></label><button id="import" type="submit">开始合成</button><button id="demo" type="button">复原样片</button><p id="error" role="status"></p></form></main><script type="module" src="app.js"></script></body></html>
+<form id="load"><h2>替换曝光</h2><label>原始曝光 <input id="lights" type="file" accept="image/png,image/jpeg" multiple required></label><label>每张曝光秒数 <input id="light-time" type="number" min=".25" max="480" step=".25" value="6" required></label><label>暗场 <input id="darks" type="file" accept="image/png,image/jpeg" multiple></label><label>暗场曝光秒数 <input id="dark-time" type="number" min=".25" max="480" step=".25" value="6"></label><button id="import" type="submit">开始合成</button><button id="demo" type="button">复原样片</button><p id="error" role="status"></p></form>
+</section>
+<section id="timing-panel" class="timing" hidden>
+<div class="timing-toolbar">
+  <button id="timing-demo" type="button" class="primary">载入两张重叠核对样片</button>
+  <button id="timing-use-run" type="button">用星轨工作台当前场次</button>
+  <span class="win-inputs">待查窗 <input id="t-win-start" type="number" step="any" value="15" aria-label="待查窗开始时刻"> – <input id="t-win-end" type="number" step="any" value="105" aria-label="待查窗结束时刻"> s，等分 <input id="t-cells" type="number" min="1" max="256" step="1" value="18"> 格（至多 256）</span>
+  <button id="timing-run" type="button" class="primary">运行计时分析</button>
+  <button id="timing-json" type="button">导出计时 JSON</button>
+  <p id="timing-error" class="timing-error" role="status"></p>
+</div>
+<div class="timing-layout">
+  <aside class="timing-sheets">
+    <h2>测量片（外部时钟）</h2>
+    <p class="hint">每片填写开门时刻、带时刻轨迹折线（每行 <code>t,x,y</code>，首点=开门、末点=开门+原曝光）、未遮挡通量率、绝对误差限与不含星迹的同帧天空窗。关门时刻=开门+原曝光时长。</p>
+    <div id="timing-sheet-cards"></div>
+    <button id="timing-add" type="button">＋ 添加测量片</button>
+  </aside>
+  <div class="timing-result">
+    <div id="timing-summary" class="timing-summary"></div>
+    <div class="cell-legend"><span><i class="cell sw-missing"></i>缺测</span><span><i class="cell sw-bright"></i>全亮</span><span><i class="cell sw-possible"></i>可能熄灭</span><span><i class="cell sw-extinct"></i>必然熄灭</span><span><i class="cell sw-conflict"></i>不一致</span></div>
+    <div id="timing-cells" class="cell-strip" aria-label="时间格熄灭判定"></div>
+    <div class="timing-bottom">
+      <div class="timing-candidates">
+        <h2>相容解释（保留全部满足误差限者）</h2>
+        <div id="timing-candidate-list"></div>
+        <div class="audit-custom"><label>核对指定起止 <input id="audit-start" type="number" step="any"> – <input id="audit-end" type="number" step="any"> s</label><button id="audit-custom" type="button">核对候选</button></div>
+        <canvas id="timing-map" width="320" height="240" aria-label="轨迹、天空窗与审计像素分布图"></canvas>
+      </div>
+      <div class="timing-audit">
+        <h2>候选审计：原片坐标 · 测量值 · 预测值 · 误差限</h2>
+        <div id="timing-audit-table" class="audit-table-wrap"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</main><script type="module" src="app.js"></script><script type="module" src="timing.js"></script></body></html>

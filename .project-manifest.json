@@ -181,6 +181,28 @@
         "inspect",
         "selection"
       ]
+    },
+    {
+      "id": "timing",
+      "name": "掩星计时",
+      "entry": "bench/timing.js",
+      "steps": [
+        "测量片录入开门时刻、带时刻轨迹折线、通量率、天空窗与绝对误差",
+        "双线性分光积分并在至多 256 格边界上枚举相容掩星解释",
+        "报告无掩星可能、相容起止极值与必然熄灭/可能熄灭/全亮/缺测格",
+        "按指定起止审计原片坐标、测量值、预测值与误差限"
+      ],
+      "success": "两张重叠测量片把相容起止缩到真值，移除第二张后范围变宽且无证据格仍为缺测",
+      "failure": "无有效观测只报缺测；有观测无相容解释报测量不一致",
+      "verification": "npm run demo -- timing",
+      "module_ids": [
+        "timing-grid",
+        "timing-track",
+        "timing-extract",
+        "timing-analyze",
+        "timing-fixture",
+        "timing-verify"
+      ]
     }
   ],
   "modules": [
@@ -279,6 +301,30 @@
     {
       "id": "srgb",
       "path": "stack/srgb.js"
+    },
+    {
+      "id": "timing-grid",
+      "path": "stack/timing/grid.js"
+    },
+    {
+      "id": "timing-track",
+      "path": "stack/timing/track.js"
+    },
+    {
+      "id": "timing-extract",
+      "path": "stack/timing/extract.js"
+    },
+    {
+      "id": "timing-analyze",
+      "path": "stack/timing/analyze.js"
+    },
+    {
+      "id": "timing-fixture",
+      "path": "stack/timing/fixture.js"
+    },
+    {
+      "id": "timing-verify",
+      "path": "stack/timing/verify.js"
     }
   ],
   "complexity": {
@@ -292,7 +338,8 @@
       "blend",
       "provenance",
       "empty",
-      "summary"
+      "summary",
+      "timing"
     ]
   }
 }

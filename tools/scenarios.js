@@ -5,6 +5,7 @@ import { inspect } from '../stack/inspect.js';
 import { summarize } from '../stack/report.js';
 import { provenance } from '../stack/provenance.js';
 import { trailPixels } from '../stack/preview.js';
+import { runTimingVerification } from '../stack/timing/verify.js';
 const input = sample(), run = createRun(input);
 const settings = { threshold: .09, overrides: new Map() };
 const defaultResult = () => compose(run, settings);
@@ -18,5 +19,10 @@ export const scenarios = {
   blend() { const result = defaultResult(); return { status: result.status, pixels: trailPixels(result.rgb).length, used: new Set(result.source).size }; },
   provenance() { const result = defaultResult(); return { vertex: inspect(run, result, 15, 15), bytes: provenance(result.source).length }; },
   empty() { return summarize(run, compose(run, { ...settings, overrides: new Map(run.corrected.map(f => [f.id, false])) })); },
-  summary() { return summarize(run, defaultResult()); }
+  summary() { return summarize(run, defaultResult()); },
+  timing() {
+    const report = runTimingVerification();
+    if (!report.passed) throw Error(`计时核对失败：${report.checks.filter(c => !c.ok).map(c => c.name).join('；')}`);
+    return report.narrative;
+  }
 };
