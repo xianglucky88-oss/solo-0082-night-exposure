@@ -1,7 +1,9 @@
 import { selection } from './selection.js';
 import { winner } from './choose.js';
-export function compose(run, settings) {
-  const verdict = selection(run, settings);
+import { normalizeWeights } from './weights.js';
+import { composeGround } from './ground.js';
+
+function composeClassic(run, verdict) {
   const kept = run.corrected.filter((_, index) => verdict[index].included);
   if (kept.length === 0) return { status: 'empty', verdict };
   const rgb = new Float32Array(run.size * 3);
@@ -16,4 +18,13 @@ export function compose(run, settings) {
     for (let c = 0; c < 3; c++) rgb[p * 3 + c] = chosen.rgb[p * 3 + c];
   }
   return { status: 'ready', rgb, source, coverage, verdict };
+}
+
+export function compose(run, settings = {}) {
+  const verdict = selection(run, settings);
+  const rawWeights = settings.weights ?? settings.groundWeights ?? settings.weightMap ??
+    settings.groundWeightMap ?? settings.ground?.weights ?? settings.ground?.weightMap;
+  const weights = normalizeWeights(rawWeights, run.size);
+  if (weights) return composeGround(run, settings, verdict, weights);
+  return composeClassic(run, verdict);
 }

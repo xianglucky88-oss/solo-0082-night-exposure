@@ -181,6 +181,32 @@
         "inspect",
         "selection"
       ]
+    },
+    {
+      "id": "ground-weight",
+      "name": "地景权重与双角色资格",
+      "entry": "bench/app.js",
+      "steps": [
+        "地景权重",
+        "每像素权重与天空/地景独立资格",
+        "单一地景候选支配裁决",
+        "加权混合证据与权重汇总"
+      ],
+      "success": "两张地景候选覆盖约定点位，混合、缺侧、排除和权重汇总均符合规则",
+      "failure": "中间权重缺侧补洞、地景候选逐点更换、整张跳过影响单侧或权重合计不为一",
+      "verification": "npm run demo -- ground",
+      "module_ids": [
+        "weights",
+        "roles",
+        "ground",
+        "ground-scenario",
+        "compose",
+        "selection",
+        "inspect",
+        "provenance",
+        "report",
+        "run"
+      ]
     }
   ],
   "modules": [
@@ -219,6 +245,14 @@
     {
       "id": "frame",
       "path": "stack/frame.js"
+    },
+    {
+      "id": "ground",
+      "path": "stack/ground.js"
+    },
+    {
+      "id": "ground-scenario",
+      "path": "stack/ground-scenario.js"
     },
     {
       "id": "hot-mask",
@@ -265,6 +299,10 @@
       "path": "stack/report.js"
     },
     {
+      "id": "roles",
+      "path": "stack/roles.js"
+    },
+    {
       "id": "run",
       "path": "stack/run.js"
     },
@@ -279,6 +317,10 @@
     {
       "id": "srgb",
       "path": "stack/srgb.js"
+    },
+    {
+      "id": "weights",
+      "path": "stack/weights.js"
     }
   ],
   "complexity": {
@@ -292,7 +334,8 @@
       "blend",
       "provenance",
       "empty",
-      "summary"
+      "summary",
+      "ground-weight"
     ]
   }
 }

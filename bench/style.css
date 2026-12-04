@@ -9,8 +9,12 @@ canvas { width: 100%; display: block; image-rendering: pixelated; background: #2
 figcaption { padding: 10px 0; }
 aside { padding: 12px; background: #26252e; }
 #frames { margin: 8px 0 0; padding: 0; max-height: 420px; overflow: auto; list-style: none; }
-#frames li { display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; padding: 6px 0; align-items: center; border-bottom: 1px solid #44424d; }
-.source { width: 10px; height: 10px; }
+#frames li { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0; align-items: center; border-bottom: 1px solid #44424d; }
+.frame-description { flex: 1 1 190px; min-width: 0; overflow-wrap: anywhere; }
+.source { width: 10px; height: 10px; flex: 0 0 auto; }
+#frames select { max-width: 7.5em; padding: 3px; font-size: 12px; }
+.weight-controls { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#weight-status { flex-basis: 100%; margin: 0; color: #b9c7dd; }
 button, input, select { color: inherit; background: #3b3544; border: 1px solid #756875; padding: 4px; border-radius: 4px; }
 form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid #756875; margin-top: 16px; }
 form h2 { flex-basis: 100%; margin-bottom: 0; }
