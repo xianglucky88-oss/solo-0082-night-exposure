@@ -9,7 +9,8 @@ export function compose(run, settings) {
   const coverage = new Uint8Array(run.size);
   for (let p = 0; p < run.size; p++) {
     if (run.hot[p]) continue;
-    const { chosen, eligible } = winner(kept, p);
+    // 退选掩膜按帧提供：强制保留只绕过天空门槛，不会让退选区域重新参与选片。
+    const { chosen, eligible } = winner(kept, p, run.jitterMasks ?? null);
     coverage[p] = eligible;
     if (!chosen) continue;
     source[p] = chosen.order;
