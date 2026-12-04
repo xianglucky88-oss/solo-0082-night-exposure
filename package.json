@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "arc:check": "node tools/arc-check.js",
+    "test": "node --test test/arc-handoff.test.js"
   }
 }

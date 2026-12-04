@@ -181,9 +181,43 @@
         "inspect",
         "selection"
       ]
+    },
+    {
+      "id": "arc-handoff",
+      "name": "星弧严格递增交接",
+      "entry": "bench/app.js",
+      "steps": [
+        "描出有序相邻且不重复的弧像素折线",
+        "保留候选曝光原有排除条件并加入线性亮度下限",
+        "最少更换、最小线性 RGB 差、字典序确定唯一交接",
+        "交接首像素线性各半混合并提供双原片点查"
+      ],
+      "success": "四张重叠曝光核对回跳、候选位置代价差异和桥接删除后果",
+      "failure": "无完整交接时保留旧图并明确弧不能交接，不输出局部段",
+      "verification": "npm run arc:check",
+      "module_ids": [
+        "arc-handoff",
+        "arc-run",
+        "arc-scenario",
+        "selection",
+        "compose",
+        "inspect"
+      ]
     }
   ],
   "modules": [
+    {
+      "id": "arc-handoff",
+      "path": "stack/arc-handoff.js"
+    },
+    {
+      "id": "arc-run",
+      "path": "stack/arc-run.js"
+    },
+    {
+      "id": "arc-scenario",
+      "path": "stack/arc-scenario.js"
+    },
     {
       "id": "choose",
       "path": "stack/choose.js"

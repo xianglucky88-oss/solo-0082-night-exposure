@@ -17,3 +17,15 @@ form h2 { flex-basis: 100%; margin-bottom: 0; }
 input[type=number] { width: 5em; }
 #error { color: #ffad99; }
 @media(max-width: 750px) { .workspace { grid-template-columns: 1fr; } }
+.canvas-wrap { position: relative; }
+#arc-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.arc-tools { margin: 12px 0; padding: 10px; border: 1px solid #44424d; border-radius: 6px; background: #22212b; }
+.arc-tools h2 { margin: 0 0 8px; font-size: 1rem; font-family: inherit; }
+.arc-tools label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.arc-tools .arc-check { font-weight: 600; }
+.arc-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.arc-tools details { margin-top: 6px; }
+.arc-tools textarea { width: 100%; box-sizing: border-box; margin-top: 6px; background: #171821; color: #e9e1d2; border: 1px solid #756875; border-radius: 4px; font: 12px/1.4 ui-monospace, monospace; resize: vertical; }
+#arc-status { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #b9c7d8; }
+#arc-status.ok { color: #a9e8b6; }
+#arc-status.error { color: #ffad99; }

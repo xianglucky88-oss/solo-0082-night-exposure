@@ -1,0 +1,783 @@
+{
+  "spec": {
+    "width": 16,
+    "height": 8,
+    "pathStartX": 2,
+    "pathY": 4,
+    "length": 12,
+    "minLinearLuminance": 0.12,
+    "threshold": 0.09,
+    "referenceSeconds": 1,
+    "exposureSeconds": 1,
+    "targetLinearRgb": [
+      [
+        0.9,
+        0.88,
+        0.91,
+        0.84,
+        0.88,
+        0.7,
+        0.55,
+        0.3,
+        0.2,
+        0.1,
+        0.05,
+        0.02
+      ],
+      [
+        0.08,
+        0.92,
+        0.86,
+        0.93,
+        0.82,
+        0.9,
+        0.8,
+        0.86,
+        0.78,
+        0.7,
+        0.65,
+        0.08
+      ],
+      [
+        0.05,
+        0.08,
+        0.1,
+        0.11,
+        0.35,
+        0.65,
+        0.88,
+        0.8,
+        0.9,
+        0.84,
+        0.88,
+        0.88
+      ],
+      [
+        0.02,
+        0.03,
+        0.05,
+        0.08,
+        0.1,
+        0.15,
+        0.3,
+        0.55,
+        0.7,
+        0.92,
+        0.82,
+        0.94
+      ]
+    ],
+    "increaseDeletion": {
+      "pathIndex": 4,
+      "exposureIndex": 0,
+      "name": "桥接位 i=4 的 E0 合格条件"
+    },
+    "blockedDeletion": {
+      "pathIndex": 1,
+      "exposureIndex": 0,
+      "name": "桥接位 i=1 的 E0 合格条件"
+    }
+  },
+  "checks": [
+    {
+      "name": "逐像素取亮在相邻原片之间来回跳",
+      "ok": true
+    },
+    {
+      "name": "一次更换存在两个以上候选交接位置且线性差不同",
+      "ok": true
+    },
+    {
+      "name": "最少更换优先，并在同代价下按序号/位置字典序选出唯一方案",
+      "ok": true
+    },
+    {
+      "name": "交接首像素点查可辨认两张各占一半的原片",
+      "ok": true
+    },
+    {
+      "name": "非交接弧像素只使用选定的一张曝光",
+      "ok": true
+    },
+    {
+      "name": "弧外点查沿用原合成来源",
+      "ok": true
+    },
+    {
+      "name": "删去桥接候选 i=4/E0 后更换次数由 1 增至 2",
+      "ok": true
+    },
+    {
+      "name": "删去关键桥接候选 i=1/E0 后明确无法完整交接且拒绝分段",
+      "ok": true
+    },
+    {
+      "name": "整体删去合格桥接像素 i=4 后不能假装分段完成",
+      "ok": true
+    },
+    {
+      "name": "移除选中交接位后不会继续使用该不合格桥接像素",
+      "ok": true
+    }
+  ],
+  "naiveSequence": [
+    {
+      "pathIndex": 0,
+      "pixel": 66,
+      "exposureIndex": 0,
+      "exposureId": "四曝 01"
+    },
+    {
+      "pathIndex": 1,
+      "pixel": 67,
+      "exposureIndex": 1,
+      "exposureId": "四曝 02"
+    },
+    {
+      "pathIndex": 2,
+      "pixel": 68,
+      "exposureIndex": 0,
+      "exposureId": "四曝 01"
+    },
+    {
+      "pathIndex": 3,
+      "pixel": 69,
+      "exposureIndex": 1,
+      "exposureId": "四曝 02"
+    },
+    {
+      "pathIndex": 4,
+      "pixel": 70,
+      "exposureIndex": 0,
+      "exposureId": "四曝 01"
+    },
+    {
+      "pathIndex": 5,
+      "pixel": 71,
+      "exposureIndex": 1,
+      "exposureId": "四曝 02"
+    },
+    {
+      "pathIndex": 6,
+      "pixel": 72,
+      "exposureIndex": 2,
+      "exposureId": "四曝 03"
+    },
+    {
+      "pathIndex": 7,
+      "pixel": 73,
+      "exposureIndex": 1,
+      "exposureId": "四曝 02"
+    },
+    {
+      "pathIndex": 8,
+      "pixel": 74,
+      "exposureIndex": 2,
+      "exposureId": "四曝 03"
+    },
+    {
+      "pathIndex": 9,
+      "pixel": 75,
+      "exposureIndex": 3,
+      "exposureId": "四曝 04"
+    },
+    {
+      "pathIndex": 10,
+      "pixel": 76,
+      "exposureIndex": 2,
+      "exposureId": "四曝 03"
+    },
+    {
+      "pathIndex": 11,
+      "pixel": 77,
+      "exposureIndex": 3,
+      "exposureId": "四曝 04"
+    }
+  ],
+  "selectedPlan": {
+    "status": "complete",
+    "changes": 1,
+    "cost": 0.1490887999534607,
+    "tieKey": [
+      0,
+      5,
+      2
+    ],
+    "assignments": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "segments": [
+      {
+        "exposure": 0,
+        "ordinal": 0,
+        "start": 0,
+        "end": 4,
+        "length": 5
+      },
+      {
+        "exposure": 2,
+        "ordinal": 2,
+        "start": 5,
+        "end": 11,
+        "length": 7
+      }
+    ],
+    "switches": [
+      {
+        "at": 5,
+        "pixel": 71,
+        "x": 7,
+        "y": 4,
+        "from": 0,
+        "to": 2,
+        "fromOrdinal": 0,
+        "toOrdinal": 2,
+        "cost": 0.1490887999534607,
+        "rgbDifference": [
+          0.049696266651153564,
+          0.049696266651153564,
+          0.049696266651153564
+        ],
+        "fromLinearRgb": [
+          0.7011018991470337,
+          0.7011018991470337,
+          0.7011018991470337
+        ],
+        "toLinearRgb": [
+          0.6514056324958801,
+          0.6514056324958801,
+          0.6514056324958801
+        ],
+        "mixedLinearRgb": [
+          0.6762537658214569,
+          0.6762537658214569,
+          0.6762537658214569
+        ]
+      }
+    ]
+  },
+  "oneSwitchE0E2Candidates": [
+    {
+      "at": 4,
+      "x": 6,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 1.5842693746089935,
+      "rgbDifference": [
+        0.5280897915363312,
+        0.5280897915363312,
+        0.5280897915363312
+      ]
+    },
+    {
+      "at": 5,
+      "x": 7,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 0.1490887999534607,
+      "rgbDifference": [
+        0.049696266651153564,
+        0.049696266651153564,
+        0.049696266651153564
+      ]
+    },
+    {
+      "at": 6,
+      "x": 8,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 0.9828329086303711,
+      "rgbDifference": [
+        0.32761096954345703,
+        0.32761096954345703,
+        0.32761096954345703
+      ]
+    },
+    {
+      "at": 7,
+      "x": 9,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 1.4956768155097961,
+      "rgbDifference": [
+        0.4985589385032654,
+        0.4985589385032654,
+        0.4985589385032654
+      ]
+    },
+    {
+      "at": 8,
+      "x": 10,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 2.0841393917798996,
+      "rgbDifference": [
+        0.6947131305932999,
+        0.6947131305932999,
+        0.6947131305932999
+      ]
+    }
+  ],
+  "allOneSwitchCandidates": [
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 4,
+      "pixel": 70,
+      "x": 6,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 1.5842693746089935,
+      "rgbDifference": [
+        0.5280897915363312,
+        0.5280897915363312,
+        0.5280897915363312
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 5,
+      "pixel": 71,
+      "x": 7,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 0.1490887999534607,
+      "rgbDifference": [
+        0.049696266651153564,
+        0.049696266651153564,
+        0.049696266651153564
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 5,
+      "pixel": 71,
+      "x": 7,
+      "y": 4,
+      "from": 0,
+      "to": 3,
+      "cost": 1.6534263342618942,
+      "rgbDifference": [
+        0.5511421114206314,
+        0.5511421114206314,
+        0.5511421114206314
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 6,
+      "pixel": 72,
+      "x": 8,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 0.9828329086303711,
+      "rgbDifference": [
+        0.32761096954345703,
+        0.32761096954345703,
+        0.32761096954345703
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 6,
+      "pixel": 72,
+      "x": 8,
+      "y": 4,
+      "from": 0,
+      "to": 3,
+      "cost": 0.7544029355049133,
+      "rgbDifference": [
+        0.25146764516830444,
+        0.25146764516830444,
+        0.25146764516830444
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 7,
+      "pixel": 73,
+      "x": 9,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 1.4956768155097961,
+      "rgbDifference": [
+        0.4985589385032654,
+        0.4985589385032654,
+        0.4985589385032654
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 7,
+      "pixel": 73,
+      "x": 9,
+      "y": 4,
+      "from": 0,
+      "to": 3,
+      "cost": 0.7544029355049133,
+      "rgbDifference": [
+        0.25146764516830444,
+        0.25146764516830444,
+        0.25146764516830444
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 8,
+      "pixel": 74,
+      "x": 10,
+      "y": 4,
+      "from": 0,
+      "to": 2,
+      "cost": 2.0841393917798996,
+      "rgbDifference": [
+        0.6947131305932999,
+        0.6947131305932999,
+        0.6947131305932999
+      ]
+    },
+    {
+      "changes": 1,
+      "initialExposure": 0,
+      "at": 8,
+      "pixel": 74,
+      "x": 10,
+      "y": 4,
+      "from": 0,
+      "to": 3,
+      "cost": 1.4986369460821152,
+      "rgbDifference": [
+        0.4995456486940384,
+        0.4995456486940384,
+        0.4995456486940384
+      ]
+    }
+  ],
+  "handoffPoint": {
+    "onArc": true,
+    "pathIndex": 5,
+    "role": "handoff",
+    "x": 7,
+    "y": 4,
+    "sources": [
+      {
+        "exposureIndex": 0,
+        "id": "四曝 01",
+        "weight": 0.5,
+        "linearRgb": [
+          0.7011018991470337,
+          0.7011018991470337,
+          0.7011018991470337
+        ],
+        "srgbRgb": [
+          218,
+          218,
+          218
+        ]
+      },
+      {
+        "exposureIndex": 2,
+        "id": "四曝 03",
+        "weight": 0.5,
+        "linearRgb": [
+          0.6514056324958801,
+          0.6514056324958801,
+          0.6514056324958801
+        ],
+        "srgbRgb": [
+          211,
+          211,
+          211
+        ]
+      }
+    ],
+    "outputLinearRgb": [
+      0.6762537658214569,
+      0.6762537658214569,
+      0.6762537658214569
+    ],
+    "pixel": 71
+  },
+  "segmentPoint": {
+    "onArc": true,
+    "pathIndex": 6,
+    "role": "segment",
+    "x": 8,
+    "y": 4,
+    "sources": [
+      {
+        "exposureIndex": 2,
+        "id": "四曝 03",
+        "weight": 1,
+        "linearRgb": [
+          0.8796223998069763,
+          0.8796223998069763,
+          0.8796223998069763
+        ],
+        "srgbRgb": [
+          241,
+          241,
+          241
+        ]
+      }
+    ],
+    "outputLinearRgb": [
+      0.8796223998069763,
+      0.8796223998069763,
+      0.8796223998069763
+    ],
+    "pixel": 72
+  },
+  "outsidePoint": {
+    "onArc": false,
+    "pixel": 0,
+    "x": 0,
+    "y": 0,
+    "role": "outside-arc",
+    "source": "四曝 01",
+    "exposureIndex": 0,
+    "linearRgb": [
+      0.0036765073891729116,
+      0.005181516520678997,
+      0.009134058840572834
+    ]
+  },
+  "afterBridgeDeletionIncrease": {
+    "status": "complete",
+    "changes": 2,
+    "cost": 0.3180418610572815,
+    "tieKey": [
+      0,
+      1,
+      1,
+      7,
+      2
+    ],
+    "assignments": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "segments": [
+      {
+        "exposure": 0,
+        "ordinal": 0,
+        "start": 0,
+        "end": 0,
+        "length": 1
+      },
+      {
+        "exposure": 1,
+        "ordinal": 1,
+        "start": 1,
+        "end": 6,
+        "length": 6
+      },
+      {
+        "exposure": 2,
+        "ordinal": 2,
+        "start": 7,
+        "end": 11,
+        "length": 5
+      }
+    ],
+    "switches": [
+      {
+        "at": 1,
+        "pixel": 67,
+        "x": 3,
+        "y": 4,
+        "from": 0,
+        "to": 1,
+        "fromOrdinal": 0,
+        "toOrdinal": 1,
+        "cost": 0.12587839365005493,
+        "rgbDifference": [
+          0.04195946455001831,
+          0.04195946455001831,
+          0.04195946455001831
+        ],
+        "fromLinearRgb": [
+          0.8796223998069763,
+          0.8796223998069763,
+          0.8796223998069763
+        ],
+        "toLinearRgb": [
+          0.9215818643569946,
+          0.9215818643569946,
+          0.9215818643569946
+        ],
+        "mixedLinearRgb": [
+          0.9006021320819855,
+          0.9006021320819855,
+          0.9006021320819855
+        ]
+      },
+      {
+        "at": 7,
+        "pixel": 73,
+        "x": 9,
+        "y": 4,
+        "from": 1,
+        "to": 2,
+        "fromOrdinal": 1,
+        "toOrdinal": 2,
+        "cost": 0.19216346740722656,
+        "rgbDifference": [
+          0.06405448913574219,
+          0.06405448913574219,
+          0.06405448913574219
+        ],
+        "fromLinearRgb": [
+          0.8631572127342224,
+          0.8631572127342224,
+          0.8631572127342224
+        ],
+        "toLinearRgb": [
+          0.7991027235984802,
+          0.7991027235984802,
+          0.7991027235984802
+        ],
+        "mixedLinearRgb": [
+          0.8311299681663513,
+          0.8311299681663513,
+          0.8311299681663513
+        ]
+      }
+    ]
+  },
+  "afterCriticalBridgeDeletionBlocked": {
+    "status": "blocked",
+    "message": "这条 12 像素星弧无法完成严格递增交接；不能分段绘制",
+    "emptyCandidatePathIndexes": []
+  },
+  "afterBridgePixelRemovedBlocked": {
+    "status": "blocked",
+    "message": "这条 12 像素星弧无法完成严格递增交接；不能分段绘制",
+    "emptyCandidatePathIndexes": [
+      4
+    ]
+  },
+  "afterSelectedHandoffDeletionReroute": {
+    "status": "complete",
+    "changes": 1,
+    "cost": 1.5842693746089935,
+    "tieKey": [
+      0,
+      4,
+      2
+    ],
+    "assignments": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "segments": [
+      {
+        "exposure": 0,
+        "ordinal": 0,
+        "start": 0,
+        "end": 3,
+        "length": 4
+      },
+      {
+        "exposure": 2,
+        "ordinal": 2,
+        "start": 4,
+        "end": 11,
+        "length": 8
+      }
+    ],
+    "switches": [
+      {
+        "at": 4,
+        "pixel": 70,
+        "x": 6,
+        "y": 4,
+        "from": 0,
+        "to": 2,
+        "fromOrdinal": 0,
+        "toOrdinal": 2,
+        "cost": 1.5842693746089935,
+        "rgbDifference": [
+          0.5280897915363312,
+          0.5280897915363312,
+          0.5280897915363312
+        ],
+        "fromLinearRgb": [
+          0.8796223998069763,
+          0.8796223998069763,
+          0.8796223998069763
+        ],
+        "toLinearRgb": [
+          0.35153260827064514,
+          0.35153260827064514,
+          0.35153260827064514
+        ],
+        "mixedLinearRgb": [
+          0.6155775040388107,
+          0.6155775040388107,
+          0.6155775040388107
+        ]
+      }
+    ]
+  },
+  "artifacts": [
+    "VERIFICATION.md",
+    "point-check.json",
+    "old-composite.png",
+    "arc-handoff-final.png",
+    "arc-plan-map.png",
+    "handoff-point-contact.png",
+    "exposure-01.png",
+    "exposure-02.png",
+    "exposure-03.png",
+    "exposure-04.png",
+    "arc-handoff-zoom.png"
+  ]
+}

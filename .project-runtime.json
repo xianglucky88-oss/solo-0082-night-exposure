@@ -46,6 +46,10 @@
     {
       "workflow_id": "summary",
       "command": "npm run demo -- summary"
+    },
+    {
+      "workflow_id": "arc-handoff",
+      "command": "npm run arc:check"
     }
   ]
 }

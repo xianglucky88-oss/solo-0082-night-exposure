@@ -1,0 +1,91 @@
+{
+  "handoff": {
+    "onArc": true,
+    "pathIndex": 5,
+    "role": "handoff",
+    "x": 7,
+    "y": 4,
+    "sources": [
+      {
+        "exposureIndex": 0,
+        "id": "四曝 01",
+        "weight": 0.5,
+        "linearRgb": [
+          0.7011018991470337,
+          0.7011018991470337,
+          0.7011018991470337
+        ],
+        "srgbRgb": [
+          218,
+          218,
+          218
+        ]
+      },
+      {
+        "exposureIndex": 2,
+        "id": "四曝 03",
+        "weight": 0.5,
+        "linearRgb": [
+          0.6514056324958801,
+          0.6514056324958801,
+          0.6514056324958801
+        ],
+        "srgbRgb": [
+          211,
+          211,
+          211
+        ]
+      }
+    ],
+    "outputLinearRgb": [
+      0.6762537658214569,
+      0.6762537658214569,
+      0.6762537658214569
+    ],
+    "pixel": 71
+  },
+  "runwaySegment": {
+    "onArc": true,
+    "pathIndex": 6,
+    "role": "segment",
+    "x": 8,
+    "y": 4,
+    "sources": [
+      {
+        "exposureIndex": 2,
+        "id": "四曝 03",
+        "weight": 1,
+        "linearRgb": [
+          0.8796223998069763,
+          0.8796223998069763,
+          0.8796223998069763
+        ],
+        "srgbRgb": [
+          241,
+          241,
+          241
+        ]
+      }
+    ],
+    "outputLinearRgb": [
+      0.8796223998069763,
+      0.8796223998069763,
+      0.8796223998069763
+    ],
+    "pixel": 72
+  },
+  "outsideArc": {
+    "onArc": false,
+    "pixel": 0,
+    "x": 0,
+    "y": 0,
+    "role": "outside-arc",
+    "source": "四曝 01",
+    "exposureIndex": 0,
+    "linearRgb": [
+      0.0036765073891729116,
+      0.005181516520678997,
+      0.009134058840572834
+    ]
+  }
+}
