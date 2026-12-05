@@ -181,6 +181,24 @@
         "inspect",
         "selection"
       ]
+    },
+    {
+      "id": "plane",
+      "name": "飞机链排查",
+      "entry": "bench/app.js",
+      "steps": [
+        "飞机链排查",
+        "锚点与候选按曝光中点时差连成链,确认后仅原帧像素退出竞争"
+      ],
+      "success": "锚点与候选按曝光中点时差连成链,确认后仅原帧像素退出竞争",
+      "failure": "并列链保留待确认,确认前不擦除任何一条",
+      "verification": "npm run demo -- plane",
+      "module_ids": [
+        "flight",
+        "compose",
+        "choose",
+        "inspect"
+      ]
     }
   ],
   "modules": [
@@ -279,6 +297,10 @@
     {
       "id": "srgb",
       "path": "stack/srgb.js"
+    },
+    {
+      "id": "flight",
+      "path": "stack/flight.js"
     }
   ],
   "complexity": {
@@ -292,7 +314,8 @@
       "blend",
       "provenance",
       "empty",
-      "summary"
+      "summary",
+      "plane"
     ]
   }
 }

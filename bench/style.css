@@ -12,6 +12,15 @@ aside { padding: 12px; background: #26252e; }
 #frames li { display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; padding: 6px 0; align-items: center; border-bottom: 1px solid #44424d; }
 .source { width: 10px; height: 10px; }
 button, input, select { color: inherit; background: #3b3544; border: 1px solid #756875; padding: 4px; border-radius: 4px; }
+#plane { border-top: 1px solid #756875; margin-top: 16px; padding-top: 4px; }
+#plane h2 { margin-bottom: 8px; }
+#plane h3 { margin: 8px 0 4px; font-size: 1rem; }
+#plane .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#plane .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#plane ol { margin: 0; padding: 0; max-height: 200px; overflow: auto; list-style: none; }
+#plane li { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #44424d; }
+#plane-status { color: #d8c9a8; }
+@media(max-width: 750px) { #plane .lists { grid-template-columns: 1fr; } }
 form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid #756875; margin-top: 16px; }
 form h2 { flex-basis: 100%; margin-bottom: 0; }
 input[type=number] { width: 5em; }
